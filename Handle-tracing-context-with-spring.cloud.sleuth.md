@@ -49,7 +49,7 @@ spring:
       correlation-fields: x-trace-uuid  # To add to correlation (MDC) context
 ```
 
-#### Get 
+#### Retrieve attribute in the application 
 From `brave.baggage.BaggageField`
 ```
 BaggageField.getByName(X_TRACE_UUID).value
