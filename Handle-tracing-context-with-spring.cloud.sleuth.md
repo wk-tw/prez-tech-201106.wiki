@@ -56,9 +56,23 @@ BaggageField.getByName(X_TRACE_UUID).value
 ```
 
 ## Logging
+
+### Without LogBack
+
 > Note: This will be overriden by `logback-spring.xml`
 ```
 logging:
   pattern:
     level: "-%5p [${spring.application.name},%X{traceId},%X{spanId},%X{x-trace-uuid}]"
 ```
+
+![Logs Without LogBack](https://github.com/wk-tw/prez-tech-201106/blob/master/images/logs-without-logback.png)
+
+### With LogBack
+
+Retrieve correlated attribute `x-trace-uuid`
+```
+<property name="LOGGING_PATTERN_LEVEL" value="%highlight(%-5p) [%yellow(${appName}),%boldMagenta(%X{traceId}),%magenta(%X{spanId}),%green(%X{x-trace-uuid})]"/>
+```
+
+![Custom Logging Pattern](https://github.com/wk-tw/prez-tech-201106/blob/master/images/custom-logging-pattern.png)
