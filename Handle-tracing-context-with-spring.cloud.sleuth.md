@@ -21,7 +21,7 @@ dependencyManagement {
 
 ### Tracer
 
-**@Bean `Tracer` from `brave.tracer`**
+**@Bean `Tracer` from `brave.Tracer`**
 
 To get the context
 
