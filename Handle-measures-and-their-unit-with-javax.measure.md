@@ -12,7 +12,7 @@ data class User(
         val firstName: String,
         val lastName: String,
         val dateOfBirth: LocalDate,
-        val size: **Quantity<Length>**,
-        val weight: **Quantity<Mass>**
+        val size: Quantity<Length>,
+        val weight: Quantity<Mass>
 )
 ```
