@@ -65,6 +65,12 @@ fun serialize() {
 ```
 ```
 com.fasterxml.jackson.databind.JsonMappingException: Infinite recursion (StackOverflowError) ...
+
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:770)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.impl.IndexedListSerializer.serializeContents(IndexedListSerializer.java:119)
+	at com.fasterxml.jackson.databind.ser.impl.IndexedListSerializer.serialize(IndexedListSerializer.java:79)
+    ...
 ```
 
 #### Must implement custom Jackson serializer and deserializer
@@ -115,6 +121,22 @@ fun customUnit() {
 ```
 ```
 300 hp
+```
+
+### Prefix
+
+Use prefix `MetricPrefix` for further units
+
+```
+@Test
+fun serialize() {
+    Quantities.getQuantity(100, MetricPrefix.CENTI(Units.METRE))
+        .let(mapper::writeValueAsString)
+        .also(System.out::println)
+}
+```
+```
+{"value":100.0,"unit":"cm"}
 ```
 
 ### Conversion
