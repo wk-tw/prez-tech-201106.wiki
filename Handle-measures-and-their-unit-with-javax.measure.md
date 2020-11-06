@@ -114,13 +114,16 @@ fun customUnit() {
 ```
 @Test
 fun customUnit() {
-    Quantities.getQuantity(300, CustomUnits.HORSE_POWER)
-        .toString()
-        .also(System.out::println)
+    val WANG = Units.WATT.multiply(Units.METRE).divide(Units.DAY)
+    val quantity = Quantities.getQuantity(300, WANG)
+    quantity.also(System.out::println)
+    SimpleUnitFormat.getInstance().label(WANG, "WG")
+    quantity.also(System.out::println)
 }
 ```
 ```
-300 hp
+300 W·m/day
+300 WG
 ```
 
 ### Prefix
