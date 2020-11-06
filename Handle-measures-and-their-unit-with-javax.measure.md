@@ -171,6 +171,7 @@ implementation("systems.uom:systems-unicode:2.0.2")
 implementation("systems.uom:systems-quantity:2.0.2")
 implementation("systems.uom:systems-common:2.0.2")
 ```
+`tech.units.indriya.quantity.Quantities`
 
 Example:
 
