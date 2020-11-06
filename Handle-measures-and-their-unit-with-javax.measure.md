@@ -162,3 +162,28 @@ fun convertUnit() {
 ```
 {"value":75670.0,"unit":"W"}
 ```
+
+## Other libraries
+
+Also from [Units of Measurement](https://github.com/unitsofmeasurement)
+```
+implementation("systems.uom:systems-unicode:2.0.2")
+implementation("systems.uom:systems-quantity:2.0.2")
+implementation("systems.uom:systems-common:2.0.2")
+```
+
+Example:
+
+```
+@Test
+fun `from systems uom`() {
+    Quantities.getQuantity(1, CLDR.FOOT)
+        .to(CLDR.METER)
+        .also(System.out::println)
+}
+```
+```
+0.3048 m
+```
+
+## Locale-specific formatting [[open issue]](https://github.com/unitsofmeasurement/uom-systems/issues/39)
