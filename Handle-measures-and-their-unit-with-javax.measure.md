@@ -143,6 +143,13 @@ fun serialize() {
 ```
 
 ### Conversion
+
+```
+Quantity<Q> to(Unit<Q> unit)
+```
+
+Example:
+
 ```
 @Test
 fun convertUnit() {
