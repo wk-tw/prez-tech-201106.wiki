@@ -174,7 +174,7 @@ implementation("systems.uom:systems-common:2.0.2")
 
 Example:
 
-tech.units.indriya.quantity.Quantities
+`tech.units.indriya.quantity.Quantities`
 
 ```
 @Test
