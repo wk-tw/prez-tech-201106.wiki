@@ -1,6 +1,8 @@
 ## Dependencies
 ```
 implementation("javax.measure:unit-api:2.0")
+```
+```
 implementation("tec.units:unit-ri:1.0.3")
 ```
 
@@ -47,6 +49,9 @@ public static <Q extends Quantity<Q>> Quantity<Q> getQuantity(Number value, Unit
 ```
 
 Example:
+
+`tec.units.ri.quantity.Quantities`
+
 ```
 val weight = Quantities.getQuantity(300, Units.KILOGRAM)
 ```
